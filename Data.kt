@@ -1,25 +1,34 @@
 package lexi
-class Anime(val id:String,val title:String,val alt:String,val k:String,val h1:Float,val h2:Float,val genres:List<String>,val year:Int,val rating:Double,val eps:Int,val aired:Int,val status:String,val type:String,val studio:String,val day:Int,val time:String,val syn:String)
-val ANIME=listOf(
-Anime("hoshizora-no-kenshi","Hoshizora no Kenshi","Ksatria Langit Berbintang","星",248f,320f,listOf("Aksi","Fantasi","Petualangan"),2026,9.1,24,11,"Ongoing","TV","Studio Kirameki",5,"22:30","Di benua yang langitnya retak, seorang pandai besi muda menemukan pedang yang ditempa dari serpihan bintang jatuh. Ia harus mengumpulkan tujuh penjaga rasi sebelum malam abadi menelan dunia."),
-Anime("neon-requiem","Neon Requiem","Kidung Kota Neon","電",190f,300f,listOf("Sci-Fi","Aksi","Thriller"),2026,8.9,12,8,"Ongoing","TV","Hakkou Works",6,"23:00","Tahun 2199. Seorang kurir data ilegal tanpa sengaja membawa ingatan terakhir sebuah AI yang seharusnya sudah dimusnahkan. Seluruh kota kini memburunya."),
-Anime("kaze-no-kioku","Kaze no Kioku","Kenangan Sang Angin","風",160f,60f,listOf("Drama","Romansa","Slice of Life"),2025,8.7,13,13,"Tamat","TV","Aoi Atelier",2,"19:00","Sepucuk surat yang terbawa angin mempertemukan dua orang asing di kota pesisir. Mereka punya satu musim panas untuk memahami arti pulang."),
-Anime("akatsuki-brigade","Akatsuki Brigade","Brigade Fajar","暁",12f,42f,listOf("Aksi","Petualangan","Militer"),2026,8.8,25,19,"Ongoing","TV","Studio Kirameki",0,"21:00","Pasukan buangan yang dianggap gagal mendapat satu misi terakhir: menembus garis musuh dan menyalakan suar fajar di benteng yang tak pernah jatuh."),
-Anime("garden-of-hollow-gods","Garden of Hollow Gods","Taman Para Dewa Hampa","神",280f,150f,listOf("Misteri","Supernatural","Horor"),2025,8.6,12,12,"Tamat","TV","Mayonaka Lab",3,"00:30","Setiap malam purnama, satu patung di taman kuil menghilang dan satu warga desa kehilangan namanya. Seorang arsiparis muda mencoba mencatat apa yang terlupakan."),
-Anime("tsukiyo-shokudo","Tsukiyo Shokudō","Kedai Malam Bulan","月",36f,340f,listOf("Slice of Life","Komedi","Kuliner"),2026,8.4,12,6,"Ongoing","TV","Aoi Atelier",1,"20:00","Kedai kecil yang hanya buka saat bulan terlihat. Menunya cuma satu: masakan yang paling dirindukan tamu malam itu."),
-Anime("sprint-aozora-high","Sprint! Aozora High","Lari! SMA Aozora","走",205f,170f,listOf("Olahraga","Sekolah","Drama"),2025,8.5,24,24,"Tamat","TV","Tobira Animation",4,"18:30","Klub estafet yang hampir dibubarkan merekrut empat murid yang tidak saling menyukai. Tongkat estafet tidak peduli pada ego."),
-Anime("maho-gakuen-zero","Mahō Gakuen Zero","Akademi Sihir Nol","魔",300f,200f,listOf("Fantasi","Sekolah","Komedi"),2026,8.2,12,9,"Ongoing","TV","Tobira Animation",2,"21:30","Satu-satunya murid tanpa bakat sihir ternyata bisa menghapus mantra apa pun. Guru-gurunya panik, teman sekelasnya penasaran."),
-Anime("iron-lullaby","Iron Lullaby","Nina Bobo Baja","鉄",215f,20f,listOf("Mecha","Sci-Fi","Drama"),2024,8.9,26,26,"Tamat","TV","Hakkou Works",6,"17:00","Robot perang raksasa terbangun setelah seratus tahun dan hanya mau menuruti suara seorang anak yang menyanyikan lagu pengantar tidur."),
-Anime("yoru-no-tantei","Yoru no Tantei","Detektif Malam","夜",232f,265f,listOf("Misteri","Thriller","Psikologis"),2026,9.0,13,10,"Ongoing","TV","Mayonaka Lab",4,"23:30","Ia hanya bisa mengingat kejadian yang terjadi setelah matahari terbenam. Justru karena itu, tak ada kasus malam yang lolos darinya."),
-Anime("sakura-drive","Sakura Drive","Jalan Sakura","桜",335f,20f,listOf("Romansa","Komedi","Sekolah"),2025,8.1,12,12,"Tamat","TV","Aoi Atelier",0,"19:30","Dua tetangga yang selalu bersaing nilai terpaksa satu kelompok untuk festival budaya. Pohon sakura di ujung jalan menyimpan janji masa kecil mereka."),
-Anime("isekai-kedai-kopi","Isekai Kedai Kopi","Barista di Dunia Lain","珈",26f,50f,listOf("Isekai","Slice of Life","Fantasi"),2026,8.3,12,7,"Ongoing","TV","Tobira Animation",3,"20:30","Seorang barista terlempar ke dunia pedang dan naga, tempat kopi belum ditemukan. Ia tidak ingin jadi pahlawan — ia hanya ingin menyeduh."),
-Anime("crimson-tide-pirates","Crimson Tide Pirates","Bajak Laut Pasang Merah","海",355f,200f,listOf("Petualangan","Aksi","Komedi"),2023,8.7,48,48,"Tamat","TV","Studio Kirameki",6,"09:30","Kru paling berisik di tujuh lautan mencari peta yang digambar di punggung seekor paus merah."),
-Anime("kage-no-orchestra","Kage no Orchestra","Orkestra Bayangan","音",262f,40f,listOf("Musik","Drama","Sekolah"),2025,8.8,13,13,"Tamat","TV","Aoi Atelier",5,"18:00","Konduktor jenius yang kehilangan pendengarannya membentuk orkestra dari murid-murid yang dikeluarkan klub musik."),
-Anime("abyss-walker","Abyss Walker","Pengembara Jurang","闇",270f,0f,listOf("Horor","Supernatural","Aksi"),2026,8.5,12,5,"Ongoing","TV","Mayonaka Lab",1,"00:00","Di bawah kota ada tangga yang tidak pernah berakhir. Setiap seratus anak tangga, sesuatu ikut naik bersamamu."),
-Anime("pixel-hearts","Pixel Hearts","Hati Piksel","遊",315f,185f,listOf("Komedi","Romansa","Game"),2025,8.0,12,12,"Tamat","TV","Hakkou Works",2,"22:00","Rival nomor satu di papan peringkat ternyata duduk di bangku sebelah. Keduanya belum tahu."),
-Anime("ryu-no-yakusoku","Ryū no Yakusoku","Janji Sang Naga","竜",150f,95f,listOf("Fantasi","Petualangan","Drama"),2024,9.2,1,1,"Tamat","Movie","Studio Kirameki",6,"20:00","Naga terakhir berjanji menjaga sebuah desa selama seribu tahun. Di tahun ke-999, seorang gadis kecil bertanya apa yang ia inginkan untuk dirinya sendiri."),
-Anime("zero-gravity-club","Zero Gravity Club","Klub Tanpa Gravitasi","宙",222f,285f,listOf("Sci-Fi","Sekolah","Komedi"),2026,8.3,12,4,"Ongoing","TV","Tobira Animation",5,"17:30","Sekolah di stasiun orbit punya satu klub yang tidak punya ruangan: mereka berlatih melayang di lorong servis."),
-)
+private val EPR=Regex("-episode-(\\d+)$")
+/** Dari API gomunime cuma ada title, link, poster (+ st = Ongoing/Tamat kalau tahu dari endpoint).
+ *  Blok "DATA STATIS" di bawah itu PLACEHOLDER deterministik (diturunkan dari judul), ganti kalau API sudah punya datanya. */
+class Anime(val title:String,val link:String,val poster:String,val st:String=""){
+ val id=link.trimEnd('/').substringBefore('?').substringAfterLast('/')
+ val ep=EPR.find(id)?.groupValues?.get(1)?.toIntOrNull()
+ val series=id.replace(EPR,"")
+ val movie=title.contains("movie",true)
+ private val seed=title.hashCode() and 0x7fffffff
+ // ---------- DATA STATIS (placeholder) ----------
+ val status=when{st.isNotEmpty()->st;ep!=null->"Ongoing";movie->"Tamat";seed%3==0->"Ongoing";else->"Tamat"}
+ val type=if(movie)"Movie" else "TV"
+ val eps:Int=if(movie)1 else listOf(12,13,24,25,26,12)[(seed/7)%6].let{if(ep!=null&&ep>=it)ep+12 else it}
+ val aired:Int=when{movie->1;status=="Tamat"->eps;else->(ep?:(1+(seed/11)%(eps-1))).coerceIn(1,eps)}
+ val rating=(75+(seed/19)%20)/10.0
+ val year=2023+(seed/5)%4
+ val studio=listOf("Studio Kirameki","Hakkou Works","Aoi Atelier","Mayonaka Lab","Tobira Animation")[(seed/3)%5]
+ val day=(seed/13)%7
+ val time=listOf("17:00","18:30","19:30","20:30","21:30","22:30","23:30","00:30")[(seed/17)%8]
+ val genres=GENRES.size.let{n->listOf(seed%n,(seed/7+3)%n,(seed/13+9)%n)}.distinct().map{GENRES[it]}
+ val alt="Subtitle Indonesia"
+ val syn="$title: kisah bergenre ${genres.joinToString(", ")} dari $studio. (Sinopsis asli belum tersedia dari API, ini teks placeholder.)"
+ // ---------- tampilan ----------
+ val h1=(seed)%360f
+ val h2=(h1+50f)%360f
+ val k=title.firstOrNull()?.uppercase()?:"?"
+}
+/** Slug genre = nama huruf kecil, spasi jadi "-". Baru "action" yang terbukti jalan, sisanya tebakan. */
+val GENRES=listOf("Action","Adventure","Comedy","Drama","Ecchi","Fantasy","Horror","Isekai","Magic","Martial Arts","Mecha","Music","Mystery","Psychological","Romance","School","Sci-Fi","Seinen","Shoujo","Shounen","Slice of Life","Sports","Supernatural","Thriller")
+fun slug(g:String)=g.lowercase().replace(" ","-")
 val ICONS=mapOf(
 "home" to "M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",
 "search" to "M4.0 11.0a7.0 7.0 0 1 0 14.0 0a7.0 7.0 0 1 0 -14.0 0zM0 0m20 20-3.5-3.5",

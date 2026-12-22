@@ -10,6 +10,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.*
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.*
 import androidx.compose.ui.graphics.vector.PathParser
@@ -55,8 +57,9 @@ fun DrawScope.art(a:Anime){drawRect(Brush.linearGradient(listOf(hsl(a.h1,.72f,.4
  var x=-size.height;while(x<size.width){drawLine(Color.White.copy(.05f),Offset(x,size.height),Offset(x+size.height*.47f,0f),2.dp.toPx());x+=18.dp.toPx()}
  drawRect(Brush.verticalGradient(.45f to Color.Transparent,1f to Color.Black.copy(.8f)))}
 @Composable fun Poster(a:Anime,m:Modifier,title:Boolean=true,kanji:Int=100)=Box(m.aspectRatio(2/3f).clip(RoundedCornerShape(if(title)18.dp else 12.dp)).drawBehind{art(a)}){
- T(a.k,kanji,800,Color.White.copy(if(title).2f else .45f),Modifier.align(if(title)Alignment.TopEnd else Alignment.Center))
- if(title)T(a.title,17,800,Color.White,Modifier.align(Alignment.BottomStart).padding(12.dp,10.dp),head=true)}
+ T(a.k,kanji,800,Color.White.copy(.3f),Modifier.align(Alignment.Center))
+ AsyncImage(a.poster,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop)}
+fun DrawScope.scrim(){drawRect(Brush.verticalGradient(.35f to Color.Transparent,1f to Color.Black.copy(.85f)))}
 @Composable fun Btn(label:String,icon:String?=null,primary:Boolean=true,on:Boolean=false,small:Boolean=false,click:()->Unit){val p=LocalPal.current;val sh=RoundedCornerShape(50)
  val c=if(primary)p.on else if(on)p.accent else p.text
  Row(Modifier.tap(shape=sh,onClick=click).background(if(primary)p.accent else p.text.copy(.09f)).border(1.dp,if(on)p.accent else Color.Transparent,sh).height(if(small)36.dp else 46.dp).padding(horizontal=if(small)14.dp else 22.dp),Arrangement.spacedBy(8.dp),Alignment.CenterVertically){
